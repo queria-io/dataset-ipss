@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別 男女・5歳階級別 将来推計人口
-description: |-
-  都道府県・市区町村ごとの男女・5 歳階級別の将来推計人口です。1 行が 1 地域の 1 年の男女 1 区分の 5 歳階級 1 つです。
+title:
+  ja: 市区町村別 男女・5歳階級別 将来推計人口
+  en: Projected population by municipality, sex, and 5-year age group
+description:
+  ja: |-
+    都道府県・市区町村ごとの男女・5 歳階級別の将来推計人口です。1 行は、1 地域・1 年・男女 1 区分・5 歳階級 1 つの人口です。
 
-  - 都道府県・政令指定都市・区・市町村が同じ列に並びます。area_level で絞らずに合計すると重複して数えます
-  - 福島県の浜通り 13 市町村は個別の推計がなく、「浜通り地域」1 行（city_code = 07999）にまとめています
-  - 2020 年は国勢調査の実績値、2025 年以降が推計値です
+    - 都道府県・政令指定都市・区・市町村が同じ列に入っています。area_level で絞らずに合計すると、同じ人口が重複して集計されます
+    - 福島県の浜通り 13 市町村は個別の推計が無いため、「浜通り地域」1 行（city_code = 07999）にまとめています
+    - 2020 年は国勢調査の実績値、2025 年以降は推計値です
+  en: |-
+    Projected population by sex and 5-year age group for each prefecture and municipality. Each row is the population of one area, one year, one sex, and one 5-year age group.
+
+    - Prefectures, designated cities, wards, and municipalities are in the same column. Summing without filtering on area_level counts the same population more than once.
+    - The 13 municipalities of the Hamadori area in Fukushima Prefecture have no individual projections, so they are combined into a single "Hamadori area" row (city_code = 07999).
+    - Values for 2020 are actual figures from the Population Census. Values for 2025 and later are projections.
 primary_key: [city_code, year, sex_code, age_class]
 sources:
   - id: suikei_kekka
@@ -32,7 +41,7 @@ columns:
     entity: prefecture
   - name: city_and_county
     title: 市区町村
-    description: 区は市名を含みます（札幌市中央区）。都道府県の行は NULL
+    description: 区は市名を含みます（例 札幌市中央区）。都道府県の行は NULL
   - name: year
     title: 年
     description: 各年 10 月 1 日時点
