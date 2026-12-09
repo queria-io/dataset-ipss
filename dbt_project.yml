@@ -14,13 +14,17 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+vars:
+  public_names: true
+
 models:
   ipss:
     +database: ipss
+    # raw は取得したまま、stg は型付けと列名の付け替え。どちらも mart の SQL に展開し、テーブルは作らない
     regional_projection:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: view
+        +materialized: ephemeral
       mart:
         +materialized: table

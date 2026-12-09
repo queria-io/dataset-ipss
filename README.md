@@ -13,7 +13,7 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `regional_projection.population` | 1 行が 1 地域の 1 年の男女 1 区分の 5 歳階級 1 つ。2020〜2050 年の 5 年ごと |
+| `regional_projection.population_by_city` | 1 行が 1 地域の 1 年の男女 1 区分の 5 歳階級 1 つ。2020〜2050 年の 5 年ごと |
 
 ## 使い方
 
@@ -21,7 +21,7 @@
 
 ```sql
 SELECT year, sum(population) AS population_65_plus
-FROM ipss.regional_projection.population
+FROM ipss.regional_projection.population_by_city
 WHERE city_code = '13212' AND age_from >= 65
 GROUP BY year
 ORDER BY year;

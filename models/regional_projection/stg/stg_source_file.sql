@@ -1,7 +1,7 @@
 {# 取得したファイルの記録に型を付ける。 #}
 
 select
-    cast(url as varchar) as url,
+    cast(url as varchar) as source_url,
     cast(page_url as varchar) as page_url,
     cast(sha256 as varchar) as sha256,
     cast(bytes as bigint) as bytes,
