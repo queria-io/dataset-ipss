@@ -46,4 +46,6 @@ spatial_coverage: [JP]
 update_frequency: irregular
 schemas:
   - name: regional_projection
-    title: 地域別将来推計人口
+    title:
+      ja: 地域別将来推計人口
+      en: Regional population projections
