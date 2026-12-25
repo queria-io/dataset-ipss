@@ -54,7 +54,6 @@ columns:
     title:
       ja: 都道府県
       en: Prefecture
-    entity: prefecture
   - name: city_and_county
     title:
       ja: 市区町村
