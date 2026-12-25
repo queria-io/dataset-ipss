@@ -21,63 +21,127 @@ sources:
     url: https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/3kekka/suikei_kekka.xlsx
 columns:
   - name: city_code
-    title: 市区町村コード（5 桁）
-    description: 標準地域コード（5 桁）。都道府県は下 3 桁が 000、浜通り地域は 07999
+    title:
+      ja: 市区町村コード（5 桁）
+      en: Municipality code (5 digits)
+    description:
+      ja: 標準地域コード（5 桁）。都道府県は下 3 桁が 000、浜通り地域は 07999
+      en: Standard area code (5 digits). The last 3 digits are 000 for prefectures; the Hamadori area is 07999
     entity: city
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 検査数字付き 6 桁。浜通り地域は NULL
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 検査数字付き 6 桁。浜通り地域は NULL
+      en: 6 digits with check digit. NULL for the Hamadori area
     entity: city
   - name: area_level
-    title: 地域の区分
+    title:
+      ja: 地域の区分
+      en: Area division
     description: prefecture・designated_city・ward・city・town_village・region
     dimension: categorical
   - name: designated_city_code
-    title: 政令指定都市のコード
-    description: 政令指定都市の区の行だけに入る、親の市の city_code
+    title:
+      ja: 政令指定都市のコード
+      en: Designated city code
+    description:
+      ja: 政令指定都市の区の行だけに入る、親の市の city_code
+      en: city_code of the parent city, filled only in rows for wards of designated cities
     entity: city
   - name: prefecture
-    title: 都道府県
+    title:
+      ja: 都道府県
+      en: Prefecture
     entity: prefecture
   - name: city_and_county
-    title: 市区町村
-    description: 区は市名を含みます（例 札幌市中央区）。都道府県の行は NULL
+    title:
+      ja: 市区町村
+      en: Municipality
+    description:
+      ja: 区は市名を含みます（例 札幌市中央区）。都道府県の行は NULL
+      en: 'Wards include the city name (example: "札幌市中央区" (Chuo-ku, Sapporo City)). NULL for prefecture rows'
   - name: year
-    title: 年
-    description: 各年 10 月 1 日時点
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 各年 10 月 1 日時点
+      en: As of October 1 of each year
   - name: sex_code
-    title: 性別コード
-    description: ISO 5218 の 1（男）・2（女）
+    title:
+      ja: 性別コード
+      en: Sex code
+    description:
+      ja: ISO 5218 の 1（男）・2（女）
+      en: 1 (male) and 2 (female) of ISO 5218
     dimension: categorical
   - name: sex
-    title: 性別
-    description: 男・女
+    title:
+      ja: 性別
+      en: Sex
+    description:
+      ja: 男・女
+      en: '"男" (male), "女" (female)'
     dimension: categorical
   - name: age_class
-    title: 年齢階級
-    description: 0~4歳 から 90~94歳 までの 5 歳階級と 95歳~
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 0~4歳 から 90~94歳 までの 5 歳階級と 95歳~
+      en: 5-year age groups from 0-4 to 90-94, and 95 and over
     dimension: categorical
   - name: age_from
-    title: 年齢階級の下限
-    description: 歳
+    title:
+      ja: 年齢階級の下限
+      en: Lower limit of age group
+    description:
+      ja: 歳
+      en: Age in years
   - name: age_to
-    title: 年齢階級の上限
-    description: 歳（その歳を含みます）。95歳~ は NULL
+    title:
+      ja: 年齢階級の上限
+      en: Upper limit of age group
+    description:
+      ja: 歳（その歳を含みます）。95歳~ は NULL
+      en: Age in years (inclusive). NULL for "95歳~" (95 and over)
   - name: population
-    title: 人口
-    description: 人
+    title:
+      ja: 人口
+      en: Population
+    description:
+      ja: 人
+      en: persons
   - name: population_flag
-    title: 人口の状態
-    description: A は国勢調査の実績値（2020 年）、E は推計値
+    title:
+      ja: 人口の状態
+      en: Population status
+    description:
+      ja: A は国勢調査の実績値（2020 年）、E は推計値
+      en: A is the actual Population Census value (2020), E is an estimate
     dimension: categorical
   - name: source_sha256
-    title: 元のファイル
-    description: 値を読んだファイルの sha256。source_files の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 値を読んだファイルの sha256。source_files の sha256 を指す
+      en: sha256 of the file from which the value was read. Refers to sha256 in source_files
   - name: source_sheet
-    title: 元のシート
-    description: 値を読んだ Excel のシート名
+    title:
+      ja: 元のシート
+      en: Source sheet
+    description:
+      ja: 値を読んだ Excel のシート名
+      en: Excel sheet name from which the value was read
   - name: source_row
-    title: 元の行番号
-    description: 値を読んだ Excel の行番号（1 始まり）
+    title:
+      ja: 元の行番号
+      en: Source row number
+    description:
+      ja: 値を読んだ Excel の行番号（1 始まり）
+      en: Excel row number from which the value was read (starting at 1)
 metrics:
   - {name: population, agg: sum, expr: population}
