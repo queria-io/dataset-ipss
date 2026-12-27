@@ -14,16 +14,28 @@ description:
     Source: National Institute of Population and Social Security Research, "Regional Population Projections for Japan (2023 Projections)". Processed by Queria.
 image: cover.png
 topics:
-  - 将来推計人口
-  - 人口推計
-  - 市区町村
-  - 年齢
-  - 男女
-  - 5歳階級
-  - 人口減少
-  - 高齢化
-  - 社人研
-  - 国立社会保障・人口問題研究所
+  ja:
+    - 将来推計人口
+    - 人口推計
+    - 市区町村
+    - 年齢
+    - 男女
+    - 5歳階級
+    - 人口減少
+    - 高齢化
+    - 社人研
+    - 国立社会保障・人口問題研究所
+  en:
+    - population projections
+    - population estimates
+    - municipalities
+    - age
+    - sex
+    - five-year age groups
+    - population decline
+    - population aging
+    - IPSS
+    - National Institute of Population and Social Security Research
 language: ja
 licenses:
   - JP-PDL-1.0
