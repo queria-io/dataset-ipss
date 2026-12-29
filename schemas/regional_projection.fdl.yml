@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: regional_projection
+title:
+  ja: 地域別将来推計人口
+  en: Regional population projections
