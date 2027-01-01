@@ -1,0 +1,17 @@
+version: 0.3.0.dev0
+name: ipss
+datasets:
+- name: regional_projection__population_by_city
+  source:
+    kind: table
+    identifier:
+    - regional_projection
+    - population_by_city
+  fields:
+  - name: src_population
+    expression:
+      sql: '"population"'
+  metrics:
+  - name: population
+    expression:
+      sql: sum(src_population)
