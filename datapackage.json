@@ -75,7 +75,7 @@
   "resources": [
     {
       "name": "metrics",
-      "path": "semantic/ipss.ossie.yaml"
+      "path": "semantics/ipss.ossie.yaml"
     }
   ]
 }
