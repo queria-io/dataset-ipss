@@ -57,7 +57,6 @@ columns:
     ja: 地域の区分
     en: Area division
   description: prefecture・designated_city・ward・city・town_village・region
-  dimension: categorical
 - name: designated_city_code
   title:
     ja: 政令指定都市のコード
@@ -93,7 +92,6 @@ columns:
   description:
     ja: ISO 5218 の 1（男）・2（女）
     en: 1 (male) and 2 (female) of ISO 5218
-  dimension: categorical
 - name: sex
   title:
     ja: 性別
@@ -101,7 +99,6 @@ columns:
   description:
     ja: 男・女
     en: '"男" (male), "女" (female)'
-  dimension: categorical
 - name: age_class
   title:
     ja: 年齢階級
@@ -109,7 +106,6 @@ columns:
   description:
     ja: 0~4歳 から 90~94歳 までの 5 歳階級と 95歳~
     en: 5-year age groups from 0-4 to 90-94, and 95 and over
-  dimension: categorical
 - name: age_from
   title:
     ja: 年齢階級の下限
@@ -138,7 +134,6 @@ columns:
   description:
     ja: A は国勢調査の実績値（2020 年）、E は推計値
     en: A is the actual Population Census value (2020), E is an estimate
-  dimension: categorical
 - name: source_sha256
   title:
     ja: 元のファイル

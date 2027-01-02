@@ -11,6 +11,31 @@ datasets:
   - name: src_population
     expression:
       sql: '"population"'
+  - name: area_level
+    expression:
+      sql: '"area_level"'
+    dimension:
+      is_time: false
+  - name: sex_code
+    expression:
+      sql: '"sex_code"'
+    dimension:
+      is_time: false
+  - name: sex
+    expression:
+      sql: '"sex"'
+    dimension:
+      is_time: false
+  - name: age_class
+    expression:
+      sql: '"age_class"'
+    dimension:
+      is_time: false
+  - name: population_flag
+    expression:
+      sql: '"population_flag"'
+    dimension:
+      is_time: false
   metrics:
   - name: population
     expression:
